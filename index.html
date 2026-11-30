@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raízes do Nordeste</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Raízes do Nordeste</h1>
+    </header>
+
+    <main id="app">
+
+        <!-- Seleção de unidade -->
+        <section id="tela-unidade">
+
+            <h2>Selecione a sua unidade</h2>
+
+            <label for="unidade">Escolha uma unidade</label>
+
+            <select id="unidade">
+                <option value="">Selecione</option>
+                <option value="recife">Recife - PE</option>
+                <option value="salvador">Salvador - BA</option>
+                <option value="fortaleza">Fortaleza - CE</option>
+            </select>
+
+            <button id="btn-continuar">Continuar</button>
+
+            <p id="erro-unidade" role="alert"></p>
+
+        </section>
+
+        <!-- Cardápio -->
+        <section id="tela-cardapio" hidden>
+
+            <h2 id="titulo-unidade">Cardápio</h2>
+            <div class="banner-promocao">
+    <h3>Ofertas especiais</h3>
+    <p>Troque seus pontos por descontos de até R$ 30,00!</p>
+</div>
+
+            <input
+                type="search"
+                id="busca-produtos"
+                placeholder="Buscar produtos..."
+                aria-label="Buscar produtos">
+
+            <nav class="categorias">
+                <button data-categoria="todos">Todos</button>
+                <button data-categoria="bebidas">Bebidas</button>
+                <button data-categoria="lanches">Lanches</button>
+                <button data-categoria="sobremesas">Sobremesas</button>
+            </nav>
+
+            <div id="lista-produtos"></div>
+
+            <button id="btn-carrinho">Ver carrinho</button>
+            <button id="btn-login">Minha conta</button>
+            <button id="btn-fidelidade">Fidelidade</button>
+            <button id="btn-privacidade">Privacidade</button>
+
+        </section>
+        
+<!-- Carrinho de compras -->
+<section id="tela-carrinho" hidden>
+
+    <h2>Meu carrinho</h2>
+
+    <div id="itens-carrinho"></div>
+
+    <div class="resumo-carrinho">
+        <p>Subtotal: <strong id="subtotal">R$ 0,00</strong></p>
+        <p>Desconto: <strong id="desconto">R$ 0,00</strong></p>
+
+        <hr>
+
+        <h3>Total: <span id="total">R$ 0,00</span></h3>
+
+        <button id="btn-pagamento">
+            Avançar para pagamento
+        </button>
+
+        <button id="btn-voltar-cardapio">
+            Continuar comprando
+        </button>
+    </div>
+
+</section>
+
+<!-- Pagamento -->
+<section id="tela-pagamento" hidden>
+
+    <h2>Forma de pagamento</h2>
+
+    <div class="painel-pagamento">
+
+        <h3>Total a pagar</h3>
+        <h2 id="valor-pagamento">R$ 0,00</h2>
+
+        <label>
+            <input type="radio" name="pagamento" value="pix">
+            Pix
+        </label>
+
+        <label>
+            <input type="radio" name="pagamento" value="credito">
+            Cartão de crédito
+        </label>
+
+        <label>
+            <input type="radio" name="pagamento" value="debito">
+            Cartão de débito
+        </label>
+
+        <div class="aviso-pagamento">
+            <strong>Aviso de pagamento externo</strong>
+            <p>Pagamento simulado. Nenhuma cobrança real será efetuada.</p>
+        </div>
+
+        <label for="resultado-simulacao">
+            Resultado da simulação
+        </label>
+
+        <select id="resultado-simulacao">
+            <option value="aprovado">Aprovado</option>
+            <option value="recusado">Recusado</option>
+        </select>
+
+        <p id="erro-pagamento" role="alert"></p>
+
+        <button id="btn-confirmar-pagamento">
+            Confirmar pagamento
+        </button>
+
+        <button id="btn-retornar-carrinho">
+            Voltar ao carrinho
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Pagamento aprovado -->
+<section id="tela-aprovado" class="resultado-pagamento" hidden>
+
+    <div class="icone-sucesso">✓</div>
+
+    <h2>Pagamento aprovado!</h2>
+
+    <p>Seu pagamento foi confirmado.</p>
+    <p>Seu pedido será preparado.</p>
+
+    <div class="numero-pedido">
+        <p>Número do pedido</p>
+        <h2 id="numero-pedido">#0012</h2>
+    </div>
+
+    <button id="btn-acompanhar">
+        Acompanhar pedido
+    </button>
+
+    <button id="btn-aprovado-cardapio" class="secundario">
+        Voltar ao cardápio
+    </button>
+
+</section>
+
+<!-- Pagamento recusado -->
+<section id="tela-recusado" class="resultado-pagamento" hidden>
+
+    <div class="icone-erro">✕</div>
+
+    <h2>Pagamento recusado!</h2>
+
+    <p>Não foi possível concluir o pagamento.</p>
+    <p>Tente novamente ou escolha outra forma de pagamento.</p>
+
+    <button id="btn-tentar-novamente">
+        Tentar novamente
+    </button>
+
+    <button id="btn-recusado-carrinho" class="secundario">
+        Voltar ao carrinho
+    </button>
+
+</section>
+
+<!-- Acompanhamento do pedido -->
+<section id="tela-acompanhamento" hidden>
+
+    <h2>Acompanhe seu pedido</h2>
+
+    <div class="numero-pedido">
+        <p>Número do pedido</p>
+        <h2 id="pedido-acompanhamento">#0012</h2>
+    </div>
+
+    <div class="etapas-pedido">
+
+        <div class="etapa" data-etapa="0">
+            <span>1</span>
+            <p>Pedido confirmado</p>
+        </div>
+
+        <div class="etapa" data-etapa="1">
+            <span>2</span>
+            <p>Em preparação</p>
+        </div>
+
+        <div class="etapa" data-etapa="2">
+            <span>3</span>
+            <p>Pronto para retirada</p>
+        </div>
+
+        <div class="etapa" data-etapa="3">
+            <span>4</span>
+            <p>Pedido retirado</p>
+        </div>
+
+    </div>
+
+    <div class="previsao-retirada">
+        <p>Previsão de retirada</p>
+        <h3 id="previsao-pedido">15 a 20 minutos</h3>
+    </div>
+
+    <div class="acoes-acompanhamento">
+
+        <button id="btn-avancar-status">
+            Simular atualização do pedido
+        </button>
+
+        <button id="btn-acompanhamento-voltar" class="secundario">
+            Voltar ao cardápio
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- Login -->
+<section id="tela-login" hidden>
+
+    <div class="formulario-conta">
+
+        <h2>Entre na sua conta</h2>
+
+        <form id="form-login">
+
+            <label for="login-email">E-mail</label>
+            <input type="email" id="login-email"
+                placeholder="Digite seu e-mail" required>
+
+            <label for="login-senha">Senha</label>
+            <input type="password" id="login-senha"
+                placeholder="Digite sua senha" required>
+
+            <p id="mensagem-login" role="alert"></p>
+
+            <button type="submit">Entrar</button>
+
+        </form>
+
+        <button id="btn-criar-conta" class="secundario">
+            Criar conta
+        </button>
+
+        <button id="btn-esqueci-senha" class="secundario">
+            Esqueci minha senha
+        </button>
+
+        <button id="btn-visitante" class="secundario">
+            Continuar sem cadastro
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Cadastro -->
+<section id="tela-cadastro" hidden>
+
+    <div class="formulario-conta">
+
+        <h2>Crie sua conta</h2>
+
+        <form id="form-cadastro">
+
+            <label for="cadastro-nome">Nome completo</label>
+            <input type="text" id="cadastro-nome" required>
+
+            <label for="cadastro-email">E-mail</label>
+            <input type="email" id="cadastro-email" required>
+
+            <label for="cadastro-senha">Senha</label>
+            <input type="password" id="cadastro-senha"
+                minlength="6" required>
+
+            <label for="confirmar-senha">Confirmar senha</label>
+            <input type="password" id="confirmar-senha"
+                minlength="6" required>
+
+            <label class="consentimento">
+                <input type="checkbox" id="aceite-privacidade" required>
+                Li a Política de Privacidade.
+            </label>
+
+            <label class="consentimento">
+                <input type="checkbox" id="aceite-promocoes">
+                Aceito receber promoções e ofertas (opcional).
+            </label>
+
+            <p id="mensagem-cadastro" role="alert"></p>
+
+            <button type="submit">Criar conta</button>
+
+        </form>
+
+        <button id="btn-voltar-login" class="secundario">
+            Voltar ao login
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Programa de fidelidade -->
+<section id="tela-fidelidade" hidden>
+
+    <h2>Programa de fidelidade</h2>
+
+    <div class="saldo-pontos">
+        <p>Seu saldo de pontos</p>
+        <h2 id="saldo-pontos">250 pontos</h2>
+    </div>
+
+    <h3>Recompensas disponíveis</h3>
+
+    <div id="lista-recompensas"></div>
+
+    <p id="mensagem-fidelidade" role="status"></p>
+
+    <button id="btn-fidelidade-voltar" class="secundario">
+        Voltar ao cardápio
+    </button>
+
+</section>
+
+<!-- Privacidade e LGPD -->
+<section id="tela-privacidade" hidden>
+
+    <h2>Privacidade e proteção de dados</h2>
+
+    <div class="layout-privacidade">
+
+        <div class="painel-privacidade">
+
+            <h3>Como utilizamos os seus dados</h3>
+
+            <ul>
+                <li>Cadastro e identificação.</li>
+                <li>Processamento de pedidos.</li>
+                <li>Programa de fidelidade.</li>
+                <li>Promoções, mediante consentimento.</li>
+            </ul>
+
+            <p>
+                Este site é um protótipo acadêmico.
+                Não utilize dados pessoais reais.
+            </p>
+
+        </div>
+
+        <div class="painel-privacidade">
+
+            <h3>Preferências de privacidade</h3>
+
+            <label class="preferencia">
+                <input type="checkbox" id="preferencia-promocoes">
+                Desejo receber promoções e ofertas.
+            </label>
+
+            <button id="btn-salvar-preferencias">
+                Salvar preferências
+            </button>
+
+            <button id="btn-excluir-dados">
+                Solicitar exclusão de dados
+            </button>
+
+            <button id="btn-privacidade-voltar" class="secundario">
+                Voltar ao cardápio
+            </button>
+
+            <p id="mensagem-privacidade" role="status"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+    <footer>
+        <p>Raízes do Nordeste</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
